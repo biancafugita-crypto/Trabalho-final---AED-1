@@ -1,0 +1,106 @@
+#include <stdio.h>
+#include "filmes.h"
+// Integrantes: Anna Victória, Bianca Fugita e Rafaella Bonella.
+
+int main() 
+{
+    printf("\n\t\tHello World");
+    
+    Usuario *listaGeral = criaLista();
+    int opcao;
+    char Nome[100];
+    char Filme[100];
+    char Cat[100];
+    Usuario *userAux;
+    
+    carregarDadosDeArquivo(&listaGeral);
+
+    do {
+        printf("\n\n---- Plataforma de Filmes Sustentáveis ----\n\n");
+        printf("1. Cadastrar usuario\n");
+        printf("2. Remover usuario\n");
+        printf("3. Listar usuarios\n");
+        printf("4. Cadastrar filme assistido\n");
+        printf("5. Listar filmes assistidos por usuário\n");
+        printf("6. Contar filmes assistidos por usuário\n");
+        printf("7. Listar filmes por categoria sustentável\n");
+        printf("8. Identificar filmes assistidos por mais de um usuário\n");
+        printf("9. Encontrar o filme mais assistido\n");
+        printf("10. Listar usuários que assistiram a um determinado filme\n");
+        printf("0. Sair\n");
+        printf("\n-------------------------------------------\n");
+        printf("Escolha uma opcao: ");
+        
+        scanf("%d", &opcao);
+
+        switch (opcao) {
+            case 1:
+                printf("Nome do usuario: ");
+                scanf(" %99[^\n]", Nome);
+                cadastraUsuario(&listaGeral, Nome);
+                break;
+            case 2:
+                printf("Nome do usuario a remover: ");
+                scanf(" %99[^\n]", Nome);
+                removeUsuario(&listaGeral, Nome);
+                break;
+            case 3:
+                printf("\n--- Usuarios Cadastrados ---");
+                exibeUsuarios(listaGeral);
+                break;
+            case 4:
+                printf("Nome do usuario: ");
+                scanf(" %99[^\n]", Nome);
+                userAux = buscaUsuario(listaGeral, Nome);
+                if (userAux != NULL) {
+                    printf("Titulo do filme: ");
+                    scanf(" %99[^\n]", Filme);
+                    printf("Categoria (Ex: Reciclagem, Energia...): ");
+                    scanf(" %99[^\n]", Cat);
+                    insereFilme(userAux, Filme, Cat);
+                } else {
+                    printf("Erro: Usuario nao encontrado.\n");
+                }
+                break;
+            case 5:
+                printf("Nome do usuario: ");
+                scanf(" %99[^\n]", Nome);
+                userAux = buscaUsuario(listaGeral, Nome);
+                if (userAux != NULL) {
+                    printf("\n--- Filmes de %s ---", Nome);
+                    exibeFilmes(userAux);
+                } else {
+                    printf("Erro: Usuario nao encontrado.\n");
+                }
+                break;
+            case 6:
+                printf("Nome do usuario: ");
+                scanf(" %99[^\n]", Nome);
+                contarFilmesAssistidos(listaGeral, Nome);
+                break;
+            case 7:
+                printf("Qual categoria deseja buscar? ");
+                scanf(" %99[^\n]", Cat);
+                listarFilmesPorCategoria(listaGeral, Cat);
+                break;
+            case 8:
+                identificarFilmesComum(listaGeral);
+                break;
+            case 9:
+                filmeMaisAssistido(listaGeral);
+                break;
+            case 10:
+                printf("Digite o titulo do filme: ");
+                scanf(" %99[^\n]", Filme);
+                listarUsuariosPorFilme(listaGeral, Filme);
+                break;
+            case 0:
+                printf("Encerrando a plataforma...\n");
+                break;
+            default:
+                printf("Opcao invalida.\n");
+        }
+    } while (opcao != 0);
+
+    return 0;
+}
